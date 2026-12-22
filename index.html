@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adnan Omar — Software Engineer & Builder</title>
+    <meta
+      name="description"
+      content="Portfolio of Adnan Omar — building practical web products, AI-assisted tools, and systems projects including Qseats, ConAn, MiniGPU, Burner, and more."
+    />
+    <meta name="author" content="Adnan Omar" />
+    <meta property="og:title" content="Adnan Omar — Software Engineer & Builder" />
+    <meta
+      property="og:description"
+      content="Pencil-outline portfolio showcasing selected web products, AI tools, and systems builds by Adnan Omar."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://adnanomar.me/" />
+    <meta name="theme-color" content="#FBFBF9" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ao-theme');
+          if (saved === 'slate') {
+            document.documentElement.setAttribute('data-theme', 'slate');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#141413');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

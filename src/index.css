@@ -1,0 +1,503 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-hand: "Caveat", cursive;
+}
+
+:root {
+  --bg-paper: #fbfbf9;
+  --bg-surface: #f2f1ec;
+  --bg-surface-strong: #e8e6df;
+  --ink: #1c1c1b;
+  --ink-secondary: #484844;
+  --ink-muted: #62615c;
+  --line-strong: #262624;
+  --line-mid: #8b8a83;
+  --line-soft: rgba(28, 28, 27, 0.14);
+  --grid-line: rgba(28, 28, 27, 0.048);
+  --grid-major: rgba(28, 28, 27, 0.09);
+  --hatch-stroke: rgba(28, 28, 27, 0.18);
+  --paper-grain-opacity: 0.032;
+  color-scheme: light;
+}
+
+:root[data-theme="slate"] {
+  --bg-paper: #141413;
+  --bg-surface: #1d1d1b;
+  --bg-surface-strong: #262623;
+  --ink: #ecebe6;
+  --ink-secondary: #bab8b0;
+  --ink-muted: #8f8d85;
+  --line-strong: #e2e0d9;
+  --line-mid: #6b6a63;
+  --line-soft: rgba(236, 235, 230, 0.16);
+  --grid-line: rgba(236, 235, 230, 0.04);
+  --grid-major: rgba(236, 235, 230, 0.085);
+  --hatch-stroke: rgba(236, 235, 230, 0.22);
+  --paper-grain-opacity: 0.045;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg-paper);
+    color: var(--ink);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--bg-paper);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle paper fiber grain overlay */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: var(--paper-grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Applied strictly to decorative SVG linework so UI text remains razor sharp */
+.sketch-line {
+  filter: url(#pencil-displacement);
+}
+
+.sketch-line-soft {
+  filter: url(#pencil-displacement-soft);
+}
+
+/* Architectural frame with crisp double-line drafting edge and corner crosshairs */
+.draft-card {
+  position: relative;
+  background-color: var(--bg-paper);
+  border: 1.25px solid var(--line-strong);
+  border-radius: 2px;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.draft-card::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 0.75px dashed var(--line-soft);
+  border-radius: 1px;
+  pointer-events: none;
+  transition: border-color 200ms ease;
+}
+
+.draft-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 0 var(--line-strong);
+}
+
+.draft-card:hover::before {
+  border-color: var(--line-mid);
+}
+
+/* Drafting corner ticks */
+.draft-ticks {
+  position: relative;
+}
+
+.draft-ticks::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--line-mid), var(--line-mid)) top left / 9px 1px no-repeat,
+    linear-gradient(var(--line-mid), var(--line-mid)) top left / 1px 9px no-repeat,
+    linear-gradient(var(--line-mid), var(--line-mid)) top right / 9px 1px no-repeat,
+    linear-gradient(var(--line-mid), var(--line-mid)) top right / 1px 9px no-repeat,
+    linear-gradient(var(--line-mid), var(--line-mid)) bottom left / 9px 1px no-repeat,
+    linear-gradient(var(--line-mid), var(--line-mid)) bottom left / 1px 9px no-repeat,
+    linear-gradient(var(--line-mid), var(--line-mid)) bottom right / 9px 1px no-repeat,
+    linear-gradient(var(--line-mid), var(--line-mid)) bottom right / 1px 9px no-repeat;
+  opacity: 0.65;
+}
+
+/* Pencil-outlined buttons with tactile offset press */
+.pencil-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1.25px solid var(--line-strong);
+  border-radius: 2px;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.72rem 1.1rem;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    color 140ms ease;
+  cursor: pointer;
+}
+
+.pencil-btn:hover {
+  background-color: var(--bg-surface);
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 3px 3px 0 0 var(--line-strong);
+}
+
+.pencil-btn:active {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 0 var(--line-strong);
+}
+
+.pencil-btn-solid {
+  background-color: var(--ink);
+  color: var(--bg-paper);
+  border-color: var(--ink);
+}
+
+.pencil-btn-solid:hover {
+  background-color: var(--ink);
+  color: var(--bg-paper);
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 3px 3px 0 0 var(--line-mid);
+}
+
+/* Subtle diagonal graphite wash used on sketch frames */
+.hatch-surface {
+  background-color: var(--bg-surface);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 9px,
+    var(--grid-line) 9px,
+    var(--grid-line) 10px
+  );
+}
+
+/* Pencil underline decoration for links & active filter tabs */
+.pencil-link {
+  position: relative;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.pencil-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pencil-link:hover::after,
+.pencil-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Small monospace pill tag with hairline dashed/solid stroke */
+.spec-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  background-color: var(--bg-paper);
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1;
+  padding: 0.32rem 0.5rem;
+  letter-spacing: 0.01em;
+}
+
+/* Sketch viewport hatch reveal on hover */
+.sketch-hatch-layer {
+  opacity: 0.38;
+  transition: opacity 240ms ease;
+}
+
+.group:hover .sketch-hatch-layer {
+  opacity: 0.82;
+}
+
+/* Portrait sketch blending seamlessly onto Paper and Slate drafting grids */
+.portrait-sketch {
+  filter: grayscale(1) brightness(1.045) contrast(1.08);
+  mix-blend-mode: multiply;
+}
+
+:root[data-theme="slate"] .portrait-sketch {
+  filter: grayscale(1) invert(1) brightness(0.95) contrast(1.18);
+  mix-blend-mode: screen;
+}
+
+/* Native <dialog> modal backdrop and presentation */
+dialog.sketch-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(52rem, calc(100vw - 1.5rem));
+  width: 100%;
+  max-height: calc(100dvh - 2rem);
+  overflow: visible;
+  color: var(--ink);
+}
+
+dialog.sketch-dialog::backdrop {
+  background-color: rgba(20, 20, 19, 0.42);
+  backdrop-filter: blur(2px);
+}
+
+:root[data-theme="slate"] dialog.sketch-dialog::backdrop {
+  background-color: rgba(6, 6, 6, 0.72);
+}
+
+/* Gentle entrance animation */
+@keyframes sketch-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: sketch-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Dancing / running pencil mascot keyframes */
+@keyframes mascot-dance {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-7deg);
+  }
+  25% {
+    transform: translateY(-3px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(0) rotate(7deg);
+  }
+  75% {
+    transform: translateY(-3px) rotate(0deg);
+  }
+}
+
+@keyframes mascot-arm-wave-left {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes mascot-arm-wave-right {
+  0%,
+  100% {
+    transform: rotate(18deg);
+  }
+  50% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes mascot-step-left {
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes mascot-step-right {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes mascot-note-float {
+  0%,
+  100% {
+    transform: translateY(2px) rotate(-6deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-5px) rotate(8deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes mascot-hop-burst {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-18px) rotate(-14deg);
+  }
+  68% {
+    transform: translateY(-5px) rotate(12deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.mascot-body {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.mascot-arm-left {
+  transform-origin: 21px 37px;
+}
+
+.mascot-arm-right {
+  transform-origin: 41px 37px;
+}
+
+.mascot-leg-left {
+  transform-origin: 26px 53px;
+}
+
+.mascot-leg-right {
+  transform-origin: 36px 53px;
+}
+
+.mascot-note {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+/* Dance state (resting on first/last letter) */
+.mascot-state-dance .mascot-body {
+  animation: mascot-dance 1.3s ease-in-out infinite;
+}
+
+.mascot-state-dance .mascot-arm-left {
+  animation: mascot-arm-wave-left 0.65s ease-in-out infinite;
+}
+
+.mascot-state-dance .mascot-arm-right {
+  animation: mascot-arm-wave-right 0.65s ease-in-out infinite;
+}
+
+.mascot-state-dance .mascot-leg-left {
+  animation: mascot-step-left 0.65s ease-in-out infinite;
+}
+
+.mascot-state-dance .mascot-leg-right {
+  animation: mascot-step-right 0.65s ease-in-out infinite;
+}
+
+.mascot-state-dance .mascot-note {
+  opacity: 1;
+  animation: mascot-note-float 1.75s ease-in-out infinite;
+}
+
+/* Fast running-hop state between adjacent letters */
+.mascot-state-run .mascot-arm-left {
+  animation: mascot-arm-wave-left 0.28s ease-in-out infinite;
+}
+
+.mascot-state-run .mascot-arm-right {
+  animation: mascot-arm-wave-right 0.28s ease-in-out infinite;
+}
+
+.mascot-state-run .mascot-leg-left {
+  animation: mascot-step-left 0.28s ease-in-out infinite;
+}
+
+.mascot-state-run .mascot-leg-right {
+  animation: mascot-step-right 0.28s ease-in-out infinite;
+}
+
+/* Bigger leap across the space between words */
+.mascot-state-jump .mascot-arm-left {
+  transform: rotate(-34deg);
+}
+
+.mascot-state-jump .mascot-arm-right {
+  transform: rotate(34deg);
+}
+
+.mascot-state-jump .mascot-leg-left {
+  transform: rotate(24deg);
+}
+
+.mascot-state-jump .mascot-leg-right {
+  transform: rotate(-22deg);
+}
+
+.mascot-hop {
+  animation: mascot-hop-burst 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-rise,
+  .mascot-state-dance .mascot-body,
+  .mascot-state-dance .mascot-arm-left,
+  .mascot-state-dance .mascot-arm-right,
+  .mascot-state-dance .mascot-leg-left,
+  .mascot-state-dance .mascot-leg-right,
+  .mascot-state-dance .mascot-note,
+  .mascot-state-run .mascot-arm-left,
+  .mascot-state-run .mascot-arm-right,
+  .mascot-state-run .mascot-leg-left,
+  .mascot-state-run .mascot-leg-right,
+  .mascot-hop {
+    animation: none;
+  }
+
+  .draft-card,
+  .pencil-btn,
+  .pencil-link::after,
+  .sketch-hatch-layer {
+    transition: none;
+  }
+}
